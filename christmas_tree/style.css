@@ -1,0 +1,179 @@
+/* Global Style Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(180deg, #0a0e27 0%, #1a1f3a 50%, #2d3561 100%);
+    color: white;
+    user-select: none;
+}
+
+/* Main Container */
+.container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Canvas Styles */
+#christmas-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+#christmas-canvas:active {
+    cursor: grabbing;
+}
+
+/* Christmas Greeting */
+.christmas-greeting {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.christmas-greeting h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 0;
+    margin-bottom: 15px;
+    text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.8),
+        0 0 20px rgba(255, 100, 200, 0.8),
+        0 0 30px rgba(255, 100, 200, 0.6),
+        0 0 40px rgba(255, 100, 200, 0.4);
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientText 3s ease infinite;
+}
+
+.christmas-greeting h2 {
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin: 0;
+    text-shadow: 
+        0 0 8px rgba(255, 255, 255, 0.8),
+        0 0 15px rgba(255, 215, 0, 0.8),
+        0 0 25px rgba(255, 215, 0, 0.6),
+        0 0 35px rgba(255, 215, 0, 0.4);
+    background: linear-gradient(45deg, #ffd700, #ffed4e, #fff59d, #ffeb3b);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientText 3s ease infinite reverse;
+}
+
+/* Loading */
+.loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 1000;
+    transition: opacity 0.5s ease;
+}
+
+.loading.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top: 3px solid #ff6b6b;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+.loading p {
+    color: #ffffff;
+    font-size: 1.1rem;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Animation Effects */
+@keyframes gradientText {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes glow {
+    from { 
+        text-shadow: 
+            0 0 10px rgba(255, 255, 255, 0.8),
+            0 0 20px rgba(255, 100, 200, 0.8),
+            0 0 30px rgba(255, 100, 200, 0.6);
+    }
+    to { 
+        text-shadow: 
+            0 0 15px rgba(255, 255, 255, 1),
+            0 0 25px rgba(255, 100, 200, 1),
+            0 0 35px rgba(255, 100, 200, 0.8),
+            0 0 45px rgba(255, 100, 200, 0.6);
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .christmas-greeting h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+    }
+    
+    .christmas-greeting h2 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .christmas-greeting h1 {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+    }
+    
+    .christmas-greeting h2 {
+        font-size: 1.5rem;
+    }
+    
+    .christmas-greeting {
+        bottom: 30px;
+        padding: 0 20px;
+    }
+}

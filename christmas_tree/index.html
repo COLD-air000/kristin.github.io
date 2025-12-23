@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Christmas Tree - Merry Christmas</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Canvas -->
+        <canvas id="christmas-canvas"></canvas>
+        
+        <!-- Christmas Greeting -->
+        <div class="christmas-greeting">
+            <h1>Merry Christmas</h1>
+            <h2>Happy New Year</h2>
+        </div>
+        
+        <!-- Loading -->
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p>Loading Christmas magic...</p>
+        </div>
+    </div>
+    
+    <!-- Background Music -->
+    <audio id="christmas-music" loop>
+        <source src="music/jingle-bells-christmas-hip-hop-128137 (1).mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <!-- JavaScript Module -->
+    <script src="script.js"></script>
+</body>
+</html>
